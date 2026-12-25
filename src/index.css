@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #F6F8FA;
+  --color-surface: #FFFFFF;
+  --color-line: #E2E6EC;
+  --color-line-strong: #CBD2DC;
+  --color-ink: #18202C;
+  --color-ink-muted: #526071;
+  --color-accent: #C93B2B;
+  --color-accent-hover: #A82F21;
+  --color-accent-soft: #FDF2F0;
+  --color-code-bg: #121721;
+  --color-code-surface: #1A2130;
+  --color-code-line: #283244;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+}

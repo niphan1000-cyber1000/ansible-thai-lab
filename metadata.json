@@ -1,0 +1,6 @@
+{
+  "name": "Ansible Thai Lab",
+  "description": "เว็บแอปภาษาไทยสำหรับมือใหม่ Ansible สร้าง Playbook YAML สำหรับ Ubuntu และ Rocky Linux จากเทมเพลตฝั่งเบราว์เซอร์ พร้อมคำอธิบายทีละส่วนและระบบป้องกันการใส่รหัสผ่านลงไฟล์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
