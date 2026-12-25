@@ -98,7 +98,7 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#F6F8FA] text-[#18202C]">
+    <div id="top" className="min-h-screen flex flex-col bg-[#0D1117] text-[#E6ECF4]">
       <TopBar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -109,16 +109,16 @@ export default function App() {
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Focused Editorial Header */}
         <div className="mb-6 max-w-3xl sm:mb-8">
-          <p className="text-xs font-medium text-[#526071]">
+          <p className="text-xs font-medium tracking-[0.01em] text-[#93A0B4]">
             Ubuntu · Rocky Linux · Static GitHub Pages · ไม่ใช้เซิร์ฟเวอร์หรือ API key
           </p>
           <h1
-            className="mt-1.5 text-2xl font-bold leading-tight tracking-tight text-[#18202C] sm:text-3xl"
+            className="mt-1.5 text-2xl font-bold leading-tight tracking-tight text-[#EEF2F8] sm:text-3xl"
             style={{textWrap: 'balance'}}
           >
             สร้าง Ansible Playbook ภาษาไทยสำหรับมือใหม่ พร้อมคำอธิบายทีละส่วน
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#526071] sm:text-[15px]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A7B3C5] sm:text-[15px]">
             เลือกระบบปฏิบัติการและงานที่ต้องการ หรือพิมพ์ความต้องการเพิ่มเติมเอง ระบบจะสร้าง YAML จากเทมเพลตฝั่งเบราว์เซอร์ทันที โดยไม่ใส่รหัสผ่านลงในไฟล์ Playbook
           </p>
         </div>
@@ -148,8 +148,8 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="mt-10 border-t border-[#E2E6EC] bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#526071] sm:px-6 lg:px-8">
+      <footer className="mt-10 border-t border-[#252E3D] bg-[#141A24]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#93A0B4] sm:px-6 lg:px-8">
           <p>
             Ansible Thai Lab · สร้าง Playbook จากเทมเพลตฝั่งเบราว์เซอร์ 100% ไม่มีการส่งข้อมูลหรือเก็บรหัสผ่าน
           </p>
@@ -157,14 +157,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('run')}
-              className="hover:text-[#18202C] underline-offset-4 hover:underline whitespace-nowrap shrink-0"
+              className="hover:text-[#E6ECF4] underline-offset-4 hover:underline whitespace-nowrap shrink-0"
             >
               คู่มือ Ansible Vault
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('deploy')}
-              className="hover:text-[#18202C] underline-offset-4 hover:underline whitespace-nowrap shrink-0"
+              className="hover:text-[#E6ECF4] underline-offset-4 hover:underline whitespace-nowrap shrink-0"
             >
               วิธี Deploy GitHub Pages
             </button>

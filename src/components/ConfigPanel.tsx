@@ -86,18 +86,18 @@ export function ConfigPanel({
   return (
     <section
       aria-label="ตั้งค่าสร้าง Ansible Playbook"
-      className="rounded-xl border border-[#E2E6EC] bg-white divide-y divide-[#E2E6EC]"
+      className="rounded-xl border border-[#252E3D] bg-[#141A24] divide-y divide-[#252E3D]"
     >
       {/* 01. OS Selection */}
       <div className="p-5 sm:p-6">
         <div className="mb-3 flex items-baseline justify-between gap-4">
-          <h2 className="text-base font-semibold text-[#18202C]">
+          <h2 className="text-base font-semibold tracking-[0.01em] text-[#EEF2F8]">
             01. เลือกระบบปฏิบัติการ
           </h2>
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] transition-colors hover:text-[#C93B2B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#93A0B4] transition-colors hover:text-[#F07A6B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC4A38]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>รีเซ็ตค่าเริ่มต้น</span>
@@ -107,7 +107,7 @@ export function ConfigPanel({
         <div
           role="radiogroup"
           aria-label="ระบบปฏิบัติการเป้าหมาย"
-          className="grid grid-cols-1 gap-2 rounded-lg bg-[#F1F4F8] p-1 sm:grid-cols-2"
+          className="grid grid-cols-1 gap-2 rounded-lg bg-[#0D1117] p-1 sm:grid-cols-2"
         >
           {(
             [
@@ -131,14 +131,16 @@ export function ConfigPanel({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setOS(item.id)}
-                className={`flex min-h-[48px] flex-col items-start rounded-md px-3.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B] ${
+                className={`flex min-h-[48px] flex-col items-start rounded-md px-3.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC4A38] ${
                   active
-                    ? 'bg-white text-[#18202C] shadow-xs ring-1 ring-[#D5DBE3]'
-                    : 'text-[#526071] hover:text-[#18202C]'
+                    ? 'bg-[#1D2636] text-[#EEF2F8] ring-1 ring-[#3A475E]'
+                    : 'text-[#93A0B4] hover:text-[#E6ECF4]'
                 }`}
               >
                 <span className="text-sm font-semibold">{item.name}</span>
-                <span className="font-mono text-xs text-[#526071]">{item.meta}</span>
+                <span className={`font-mono text-xs ${active ? 'text-[#B5C1D2]' : 'text-[#8492A6]'}`}>
+                  {item.meta}
+                </span>
               </button>
             );
           })}
@@ -148,18 +150,18 @@ export function ConfigPanel({
       {/* 02. Preset Tasks */}
       <div className="p-5 sm:p-6">
         <div className="mb-1 flex items-baseline justify-between gap-2">
-          <h2 className="text-base font-semibold text-[#18202C]">
+          <h2 className="text-base font-semibold tracking-[0.01em] text-[#EEF2F8]">
             02. เลือกงานที่ต้องการ
           </h2>
-          <span className="text-xs text-[#526071] tabular-nums">
+          <span className="text-xs text-[#93A0B4] tabular-nums">
             เลือกแล้ว {config.selectedTasks.length}/4 งาน
           </span>
         </div>
-        <p className="mb-4 text-xs text-[#526071]">
+        <p className="mb-4 text-xs text-[#93A0B4]">
           ติ๊กเลือกได้มากกว่า 1 งาน ระบบจะจัดลำดับ task และปรับโมดูลตาม OS ให้อัตโนมัติ
         </p>
 
-        <div className="divide-y divide-[#EDF0F4]">
+        <div className="divide-y divide-[#202836]">
           {PRESET_TASKS.map((task) => {
             const checked = config.selectedTasks.includes(task.id);
             const checkboxId = `task-toggle-${task.id}`;
@@ -174,31 +176,31 @@ export function ConfigPanel({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleTask(task.id)}
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#CBD2DC] accent-[#C93B2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B2B]"
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#3A475E] bg-[#0D1117] accent-[#DC4A38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC4A38]"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                      <span className="text-sm font-semibold text-[#18202C]">
+                      <span className="text-sm font-semibold text-[#E6ECF4]">
                         {task.title}
                       </span>
-                      <span className="font-mono text-xs text-[#526071]">
+                      <span className="font-mono text-xs text-[#8E9CB1]">
                         {config.os === 'ubuntu' ? task.ubuntuHint : task.rockyHint}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#526071]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#9AA7B8]">
                       {task.description}
                     </p>
                   </div>
                 </label>
 
-                {/* Inline task-specific configuration (no nested bordered card box) */}
+                {/* Inline task-specific configuration */}
                 {checked && task.id === 'nginx' && (
-                  <div className="mt-3 ml-7 space-y-3 bg-[#F6F8FA] p-3.5 rounded-lg">
+                  <div className="mt-3 ml-7 space-y-3 rounded-lg bg-[#1A2230] p-3.5">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="nginx-port"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           พอร์ต HTTP
                         </label>
@@ -214,13 +216,13 @@ export function ConfigPanel({
                               nginx: {...config.nginx, port: Number(e.target.value) || 80},
                             })
                           }
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm tabular-nums text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm tabular-nums text-[#E6ECF4] focus:border-[#DC4A38] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="nginx-server-name"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           server_name (โดเมน)
                         </label>
@@ -235,11 +237,11 @@ export function ConfigPanel({
                               nginx: {...config.nginx, serverName: e.target.value},
                             })
                           }
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
                         />
                       </div>
                     </div>
-                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
                       <input
                         type="checkbox"
                         checked={config.nginx.createSamplePage}
@@ -249,7 +251,7 @@ export function ConfigPanel({
                             nginx: {...config.nginx, createSamplePage: e.target.checked},
                           })
                         }
-                        className="h-3.5 w-3.5 accent-[#C93B2B]"
+                        className="h-3.5 w-3.5 accent-[#DC4A38]"
                       />
                       <span>สร้างหน้าเว็บทดสอบ (index.html)</span>
                     </label>
@@ -257,8 +259,8 @@ export function ConfigPanel({
                 )}
 
                 {checked && task.id === 'docker' && (
-                  <div className="mt-3 ml-7 space-y-2.5 bg-[#F6F8FA] p-3.5 rounded-lg">
-                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+                  <div className="mt-3 ml-7 space-y-2.5 rounded-lg bg-[#1A2230] p-3.5">
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
                       <input
                         type="checkbox"
                         checked={config.docker.installComposePlugin}
@@ -268,11 +270,11 @@ export function ConfigPanel({
                             docker: {...config.docker, installComposePlugin: e.target.checked},
                           })
                         }
-                        className="h-3.5 w-3.5 accent-[#C93B2B]"
+                        className="h-3.5 w-3.5 accent-[#DC4A38]"
                       />
                       <span>ติดตั้ง Docker Compose Plugin (คำสั่ง docker compose)</span>
                     </label>
-                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
                       <input
                         type="checkbox"
                         checked={config.docker.addUserToGroup}
@@ -282,7 +284,7 @@ export function ConfigPanel({
                             docker: {...config.docker, addUserToGroup: e.target.checked},
                           })
                         }
-                        className="h-3.5 w-3.5 accent-[#C93B2B]"
+                        className="h-3.5 w-3.5 accent-[#DC4A38]"
                       />
                       <span>เพิ่มผู้ใช้เข้ากลุ่ม docker (รันโดยไม่ต้องใส่ sudo)</span>
                     </label>
@@ -290,7 +292,7 @@ export function ConfigPanel({
                       <div className="pt-1">
                         <label
                           htmlFor="docker-user"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           ชื่อผู้ใช้ที่เพิ่มเข้ากลุ่ม docker
                         </label>
@@ -305,7 +307,7 @@ export function ConfigPanel({
                             })
                           }
                           placeholder="deploy"
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
                         />
                       </div>
                     )}
@@ -313,12 +315,12 @@ export function ConfigPanel({
                 )}
 
                 {checked && task.id === 'user' && (
-                  <div className="mt-3 ml-7 space-y-3 bg-[#F6F8FA] p-3.5 rounded-lg">
+                  <div className="mt-3 ml-7 space-y-3 rounded-lg bg-[#1A2230] p-3.5">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="linux-username"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           ชื่อผู้ใช้ (Username)
                         </label>
@@ -333,13 +335,13 @@ export function ConfigPanel({
                               user: {...config.user, username: e.target.value},
                             })
                           }
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="user-shell"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           Shell เริ่มต้น
                         </label>
@@ -355,7 +357,7 @@ export function ConfigPanel({
                               },
                             })
                           }
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white py-1.5 pl-3 pr-8 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] py-1.5 pl-3 pr-8 font-mono text-sm text-[#E6ECF4] focus:border-[#DC4A38] focus:outline-none"
                         >
                           <option value="/bin/bash">/bin/bash</option>
                           <option value="/bin/sh">/bin/sh</option>
@@ -365,7 +367,7 @@ export function ConfigPanel({
                     <div>
                       <label
                         htmlFor="user-ssh-key"
-                        className="mb-1 block text-xs font-medium text-[#374151]"
+                        className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                       >
                         ตำแหน่งไฟล์ SSH Public Key บนเครื่องคุณ (.pub เท่านั้น)
                       </label>
@@ -380,10 +382,10 @@ export function ConfigPanel({
                             user: {...config.user, sshKeyPath: e.target.value},
                           })
                         }
-                        className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                        className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
                       />
                     </div>
-                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
                       <input
                         type="checkbox"
                         checked={config.user.grantSudo}
@@ -393,7 +395,7 @@ export function ConfigPanel({
                             user: {...config.user, grantSudo: e.target.checked},
                           })
                         }
-                        className="h-3.5 w-3.5 accent-[#C93B2B]"
+                        className="h-3.5 w-3.5 accent-[#DC4A38]"
                       />
                       <span>
                         ให้สิทธิ์ sudo (กลุ่ม {config.os === 'ubuntu' ? 'sudo' : 'wheel'})
@@ -403,12 +405,12 @@ export function ConfigPanel({
                 )}
 
                 {checked && task.id === 'firewall' && (
-                  <div className="mt-3 ml-7 space-y-3 bg-[#F6F8FA] p-3.5 rounded-lg">
+                  <div className="mt-3 ml-7 space-y-3 rounded-lg bg-[#1A2230] p-3.5">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="fw-ssh-port"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           พอร์ต SSH (เปิดก่อนเสมอ)
                         </label>
@@ -427,13 +429,13 @@ export function ConfigPanel({
                               },
                             })
                           }
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm tabular-nums text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm tabular-nums text-[#E6ECF4] focus:border-[#DC4A38] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="fw-extra-ports"
-                          className="mb-1 block text-xs font-medium text-[#374151]"
+                          className="mb-1 block text-xs font-medium text-[#C5CEDB]"
                         >
                           พอร์ตเพิ่มเติม (คั่นด้วยจุลภาค)
                         </label>
@@ -448,12 +450,12 @@ export function ConfigPanel({
                               firewall: {...config.firewall, extraPorts: e.target.value},
                             })
                           }
-                          className="w-full rounded-md border border-[#D5DBE3] bg-white px-3 py-1.5 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:outline-none"
+                          className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
                         />
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-4">
-                      <label className="flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+                      <label className="flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
                         <input
                           type="checkbox"
                           checked={config.firewall.allowHttp}
@@ -463,11 +465,11 @@ export function ConfigPanel({
                               firewall: {...config.firewall, allowHttp: e.target.checked},
                             })
                           }
-                          className="h-3.5 w-3.5 accent-[#C93B2B]"
+                          className="h-3.5 w-3.5 accent-[#DC4A38]"
                         />
                         <span>HTTP (80/tcp)</span>
                       </label>
-                      <label className="flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+                      <label className="flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
                         <input
                           type="checkbox"
                           checked={config.firewall.allowHttps}
@@ -477,7 +479,7 @@ export function ConfigPanel({
                               firewall: {...config.firewall, allowHttps: e.target.checked},
                             })
                           }
-                          className="h-3.5 w-3.5 accent-[#C93B2B]"
+                          className="h-3.5 w-3.5 accent-[#DC4A38]"
                         />
                         <span>HTTPS (443/tcp)</span>
                       </label>
@@ -495,7 +497,7 @@ export function ConfigPanel({
         <div className="mb-1 flex items-baseline justify-between gap-2">
           <label
             htmlFor="custom-requirement"
-            className="text-base font-semibold text-[#18202C]"
+            className="text-base font-semibold tracking-[0.01em] text-[#EEF2F8]"
           >
             03. พิมพ์ความต้องการเพิ่มเติมเอง
           </label>
@@ -503,13 +505,13 @@ export function ConfigPanel({
             <button
               type="button"
               onClick={() => onChange({...config, customRequirement: ''})}
-              className="text-xs font-medium text-[#526071] hover:text-[#C93B2B] whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-[#93A0B4] hover:text-[#F07A6B] whitespace-nowrap shrink-0"
             >
               ล้างข้อความ
             </button>
           )}
         </div>
-        <p className="mb-3 text-xs text-[#526071]">
+        <p className="mb-3 text-xs text-[#93A0B4]">
           ระบบสร้างจากเทมเพลต JavaScript ฝั่งเบราว์เซอร์ (ไม่ส่งข้อมูลออกนอกเครื่อง) เช่น PostgreSQL, Redis, Node.js, Timezone หรือ &ldquo;เปิด port 8080&rdquo;
         </p>
 
@@ -519,7 +521,7 @@ export function ConfigPanel({
           value={config.customRequirement}
           onChange={(e) => onChange({...config, customRequirement: e.target.value})}
           placeholder="ตัวอย่าง: ติดตั้ง postgresql และ redis ตั้ง timezone Asia/Bangkok สร้างโฟลเดอร์ /var/www/app"
-          className="w-full rounded-lg border border-[#D5DBE3] bg-[#FBFCFD] px-3.5 py-2.5 text-sm leading-relaxed text-[#18202C] placeholder:text-[#8692A2] focus:border-[#C93B2B] focus:bg-white focus:outline-none"
+          className="w-full rounded-lg border border-[#323E52] bg-[#0D1117] px-3.5 py-2.5 text-sm leading-relaxed text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
         />
 
         {/* Interactive suggestion buttons */}
@@ -529,7 +531,7 @@ export function ConfigPanel({
               key={item.label}
               type="button"
               onClick={() => appendCustomPrompt(item.value)}
-              className="rounded-md bg-[#F1F4F8] px-2.5 py-1 text-xs font-medium text-[#374151] transition-colors hover:bg-[#E4E9F0] hover:text-[#18202C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#C93B2B]"
+              className="rounded-md bg-[#1A2230] px-2.5 py-1 text-xs font-medium text-[#C5CEDB] transition-colors hover:bg-[#242F42] hover:text-[#EEF2F8] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#DC4A38]"
             >
               + {item.label}
             </button>
@@ -538,8 +540,8 @@ export function ConfigPanel({
 
         {/* Quiet inline metadata for matched templates */}
         {customMatchedLabels.length > 0 && (
-          <p className="mt-3 text-xs text-[#526071]">
-            <span className="font-medium text-[#18202C]">เทมเพลตที่จับคู่ได้:</span>{' '}
+          <p className="mt-3 text-xs text-[#93A0B4]">
+            <span className="font-medium text-[#E6ECF4]">เทมเพลตที่จับคู่ได้:</span>{' '}
             {customMatchedLabels.join(' · ')}
           </p>
         )}
@@ -548,12 +550,12 @@ export function ConfigPanel({
         {secretWarnings.length > 0 && (
           <div
             role="alert"
-            className="mt-3 rounded-lg border border-[#E5B869] bg-[#FFFBEB] p-3.5 text-xs text-[#78350F]"
+            className="mt-3 rounded-lg border border-[#6B4F12] bg-[#261D0D] p-3.5 text-xs text-[#FDE68A]"
           >
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
               <div className="space-y-1">
-                <p className="font-semibold text-[#92400E]">
+                <p className="font-semibold text-[#FCD34D]">
                   ป้องกันรหัสผ่านอัตโนมัติ ({secretWarnings.length} รายการ)
                 </p>
                 {secretWarnings.map((w) => (
@@ -569,14 +571,14 @@ export function ConfigPanel({
 
       {/* 04. Playbook Metadata */}
       <div className="p-5 sm:p-6">
-        <h2 className="mb-3 text-base font-semibold text-[#18202C]">
+        <h2 className="mb-3 text-base font-semibold tracking-[0.01em] text-[#EEF2F8]">
           04. ตั้งค่าไฟล์ Playbook
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label
               htmlFor="play-name"
-              className="mb-1 block text-xs font-medium text-[#374151]"
+              className="mb-1 block text-xs font-medium text-[#C5CEDB]"
             >
               ชื่อ Play
             </label>
@@ -585,13 +587,13 @@ export function ConfigPanel({
               type="text"
               value={config.playName}
               onChange={(e) => onChange({...config, playName: e.target.value})}
-              className="w-full rounded-md border border-[#D5DBE3] bg-[#FBFCFD] px-3 py-1.5 text-sm text-[#18202C] focus:border-[#C93B2B] focus:bg-white focus:outline-none"
+              className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 text-sm text-[#E6ECF4] focus:border-[#DC4A38] focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="play-hosts"
-              className="mb-1 block text-xs font-medium text-[#374151]"
+              className="mb-1 block text-xs font-medium text-[#C5CEDB]"
             >
               กลุ่มเครื่องเป้าหมาย (hosts)
             </label>
@@ -601,16 +603,16 @@ export function ConfigPanel({
               value={config.hosts}
               placeholder="webservers หรือ all"
               onChange={(e) => onChange({...config, hosts: e.target.value})}
-              className="w-full rounded-md border border-[#D5DBE3] bg-[#FBFCFD] px-3 py-1.5 font-mono text-sm text-[#18202C] focus:border-[#C93B2B] focus:bg-white focus:outline-none"
+              className="w-full rounded-md border border-[#323E52] bg-[#0D1117] px-3 py-1.5 font-mono text-sm text-[#E6ECF4] placeholder:text-[#667387] focus:border-[#DC4A38] focus:outline-none"
             />
           </div>
         </div>
-        <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-[#374151]">
+        <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-[#C5CEDB]">
           <input
             type="checkbox"
             checked={config.become}
             onChange={(e) => onChange({...config, become: e.target.checked})}
-            className="h-3.5 w-3.5 accent-[#C93B2B]"
+            className="h-3.5 w-3.5 accent-[#DC4A38]"
           />
           <span>ใช้สิทธิ์ผู้ดูแลระบบ (become: true)</span>
         </label>

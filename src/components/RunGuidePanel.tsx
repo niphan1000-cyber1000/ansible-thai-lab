@@ -56,15 +56,15 @@ export function RunGuidePanel({
   );
 
   return (
-    <div className="divide-y divide-[#EDF0F4]">
+    <div className="divide-y divide-[#202836]">
       {/* Inventory section */}
       <div className="p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-[#18202C]">
+            <h3 className="text-sm font-semibold text-[#EEF2F8]">
               1. สร้างไฟล์ inventory.ini
             </h3>
-            <p className="mt-0.5 text-xs text-[#526071]">
+            <p className="mt-0.5 text-xs text-[#9AA7B8]">
               แทนที่ IP 203.0.113.10 ด้วย IP จริงของเซิร์ฟเวอร์ และใช้ SSH Key แทนรหัสผ่าน
             </p>
           </div>
@@ -72,10 +72,10 @@ export function RunGuidePanel({
             <button
               type="button"
               onClick={() => handleCopy('inventory', playbook.inventoryTemplate)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#D5DBE3] bg-white px-2.5 py-1.5 text-xs font-medium text-[#18202C] hover:bg-[#F6F8FA] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#323E52] bg-[#1A2230] px-2.5 py-1.5 text-xs font-medium text-[#E6ECF4] hover:bg-[#232D3F] whitespace-nowrap shrink-0"
             >
               {copiedKey === 'inventory' ? (
-                <Check className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
               ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
@@ -84,29 +84,29 @@ export function RunGuidePanel({
             <button
               type="button"
               onClick={onDownloadInventory}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#D5DBE3] bg-white px-2.5 py-1.5 text-xs font-medium text-[#18202C] hover:bg-[#F6F8FA] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#323E52] bg-[#1A2230] px-2.5 py-1.5 text-xs font-medium text-[#E6ECF4] hover:bg-[#232D3F] whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>inventory.ini</span>
             </button>
           </div>
         </div>
-        <pre className="overflow-x-auto rounded-lg bg-[#121721] p-4 font-mono text-xs leading-relaxed text-[#E5EAF2]">
+        <pre className="overflow-x-auto rounded-lg bg-[#0A0E14] p-4 font-mono text-xs leading-relaxed text-[#DFE6F0]">
           {playbook.inventoryTemplate}
         </pre>
       </div>
 
       {/* Run commands */}
       <div className="p-5 sm:p-6">
-        <h3 className="mb-3 text-sm font-semibold text-[#18202C]">
+        <h3 className="mb-3 text-sm font-semibold text-[#EEF2F8]">
           2. ลำดับคำสั่งรัน Playbook
         </h3>
         <ol className="space-y-4">
           {steps.map((step, index) => (
             <li key={step.key}>
               <div className="mb-1 flex items-baseline justify-between gap-2">
-                <p className="text-xs font-semibold text-[#18202C]">
-                  <span className="mr-1.5 font-mono text-[#C93B2B] tabular-nums">
+                <p className="text-xs font-semibold text-[#E6ECF4]">
+                  <span className="mr-1.5 font-mono text-[#EE7161] tabular-nums">
                     {index + 1}.
                   </span>
                   {step.title}
@@ -114,18 +114,18 @@ export function RunGuidePanel({
                 <button
                   type="button"
                   onClick={() => handleCopy(step.key, step.cmd)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#526071] hover:text-[#18202C] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#93A0B4] hover:text-[#EEF2F8] whitespace-nowrap shrink-0"
                 >
                   {copiedKey === step.key ? (
-                    <Check className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
                   <span>{copiedKey === step.key ? 'คัดลอกแล้ว' : 'คัดลอก'}</span>
                 </button>
               </div>
-              <p className="mb-2 text-xs text-[#526071]">{step.detail}</p>
-              <pre className="overflow-x-auto rounded-md bg-[#121721] px-3.5 py-2.5 font-mono text-xs text-[#9EE493]">
+              <p className="mb-2 text-xs text-[#9AA7B8]">{step.detail}</p>
+              <pre className="overflow-x-auto rounded-md bg-[#0A0E14] px-3.5 py-2.5 font-mono text-xs text-[#95DF9E]">
                 {step.cmd}
               </pre>
             </li>
@@ -136,28 +136,28 @@ export function RunGuidePanel({
       {/* Security best practice without passwords */}
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-[#0F766E]" aria-hidden="true" />
+          <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-[#34D399]" aria-hidden="true" />
           <div className="min-w-0 flex-1 space-y-2">
-            <h3 className="text-sm font-semibold text-[#18202C]">
+            <h3 className="text-sm font-semibold text-[#EEF2F8]">
               วิธีจัดการรหัสผ่านอย่างปลอดภัย (แทนการใส่ใน Playbook)
             </h3>
-            <div className="grid grid-cols-1 gap-3 pt-1 text-xs leading-relaxed text-[#526071] sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 pt-1 text-xs leading-relaxed text-[#9AA7B8] sm:grid-cols-3">
               <div>
-                <p className="font-semibold text-[#18202C]">1. SSH Public Key</p>
+                <p className="font-semibold text-[#E6ECF4]">1. SSH Public Key</p>
                 <p className="mt-1">
-                  ใช้ <code className="text-[#18202C]">ssh-keygen -t ed25519</code> แล้วส่งเฉพาะไฟล์ <code className="text-[#18202C]">.pub</code> ขึ้นเซิร์ฟเวอร์
+                  ใช้ <code className="text-[#E6ECF4]">ssh-keygen -t ed25519</code> แล้วส่งเฉพาะไฟล์ <code className="text-[#E6ECF4]">.pub</code> ขึ้นเซิร์ฟเวอร์
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-[#18202C]">2. ถามรหัสตอนรัน (-K)</p>
+                <p className="font-semibold text-[#E6ECF4]">2. ถามรหัสตอนรัน (-K)</p>
                 <p className="mt-1">
-                  เติม <code className="text-[#18202C]">--ask-become-pass</code> เพื่อให้ Ansible ถามรหัส sudo ใน terminal โดยไม่บันทึกไฟล์
+                  เติม <code className="text-[#E6ECF4]">--ask-become-pass</code> เพื่อให้ Ansible ถามรหัส sudo ใน terminal โดยไม่บันทึกไฟล์
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-[#18202C]">3. Ansible Vault</p>
+                <p className="font-semibold text-[#E6ECF4]">3. Ansible Vault</p>
                 <p className="mt-1">
-                  เก็บค่าความลับแยกด้วย <code className="text-[#18202C]">ansible-vault create vault.yml</code> แล้วรันด้วย <code className="text-[#18202C]">--ask-vault-pass</code>
+                  เก็บค่าความลับแยกด้วย <code className="text-[#E6ECF4]">ansible-vault create vault.yml</code> แล้วรันด้วย <code className="text-[#E6ECF4]">--ask-vault-pass</code>
                 </p>
               </div>
             </div>
