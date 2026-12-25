@@ -131,7 +131,7 @@ export function generatePlaybook(config: PlaybookConfig): GeneratedPlaybook {
   builder.pushBlock(
     0,
     [
-      `- name: ${playName}`,
+      `- name: ${yamlQuote(playName)}`,
       `  hosts: ${hosts}`,
       `  become: ${config.become ? 'true' : 'false'}`,
       `  gather_facts: true`,
@@ -443,6 +443,11 @@ export function generatePlaybook(config: PlaybookConfig): GeneratedPlaybook {
 
   // 3. Docker
   if (config.selectedTasks.includes('docker')) {
+    safetyNotices.push({
+      id: 'notice-docker-firewall',
+      title: 'พอร์ตของ Docker อาจข้าม Firewall',
+      detail: 'พอร์ตที่ publish ด้วย -p จะไม่ถูกบล็อกโดย UFW ตามปกติ หากใช้ภายในเครื่องเท่านั้นให้ผูกกับ 127.0.0.1 เช่น -p 127.0.0.1:8080:80',
+    });
     if (config.os === 'ubuntu') {
       builder.pushBlank();
       builder.pushBlock(

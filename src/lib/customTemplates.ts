@@ -13,7 +13,7 @@ function buildInstallTask(
 ): string[] {
   if (os === 'ubuntu') {
     const lines = [
-      `- name: ${name}`,
+      `- name: ${yamlQuote(name)}`,
       `  ansible.builtin.apt:`,
       `    name:`,
       ...packages.map((p) => `      - ${p}`),
@@ -25,7 +25,7 @@ function buildInstallTask(
     return lines;
   }
   return [
-    `- name: ${name}`,
+    `- name: ${yamlQuote(name)}`,
     `  ansible.builtin.dnf:`,
     `    name:`,
     ...packages.map((p) => `      - ${p}`),
@@ -61,7 +61,7 @@ function detectTimezone(text: string): string {
 
 function detectNodeMajor(text: string): string {
   const match = text.match(/node(?:\.?js)?\s*(?:v|version)?\s*(18|20|22|24)\b/i);
-  return match ? match[1] : '20';
+  return match ? match[1] : '24';
 }
 
 function detectDirectoryPaths(text: string): string[] {
@@ -335,25 +335,20 @@ export function parseCustomRequirement(rawSanitizedText: string, os: TargetOS): 
       id: 'custom-ssh-hardening',
       label: 'SSH Hardening',
       title: 'ปิด Root Login และ Password Authentication บน SSH',
-      moduleName: 'ansible.builtin.lineinfile',
+      moduleName: 'ansible.builtin.copy',
       lines: [
-        `- name: ปิดการเข้าสู่ระบบด้วย root ผ่าน SSH`,
-        `  ansible.builtin.lineinfile:`,
-        `    path: /etc/ssh/sshd_config`,
-        `    regexp: "^#?PermitRootLogin"`,
-        `    line: "PermitRootLogin no"`,
-        `    validate: "sshd -t -f %s"`,
-        `  notify: รีสตาร์ตบริการ ${sshService}`,
-        ``,
-        `- name: ปิดการเข้าสู่ระบบด้วยรหัสผ่านผ่าน SSH (บังคับใช้ SSH Key)`,
-        `  ansible.builtin.lineinfile:`,
-        `    path: /etc/ssh/sshd_config`,
-        `    regexp: "^#?PasswordAuthentication"`,
-        `    line: "PasswordAuthentication no"`,
+        `# คำเตือน: ทดสอบว่าล็อกอินด้วย SSH Key ได้ก่อนรัน ไม่เช่นนั้นอาจเข้าเครื่องไม่ได้`,
+        `- name: ปิด root login และ password login ผ่าน SSH`,
+        `  ansible.builtin.copy:`,
+        `    dest: /etc/ssh/sshd_config.d/00-hardening.conf`,
+        `    mode: "0600"`,
+        `    content: |`,
+        `      PermitRootLogin no`,
+        `      PasswordAuthentication no`,
         `    validate: "sshd -t -f %s"`,
         `  notify: รีสตาร์ตบริการ ${sshService}`,
       ],
-      summary: 'แก้ไข sshd_config ให้ปิด root login และปิดการล็อกอินด้วยรหัสผ่าน พร้อม validate config ก่อนรีสตาร์ต',
+      summary: 'สร้างไฟล์ใน sshd_config.d เพื่อปิด root login และปิดการล็อกอินด้วยรหัสผ่าน พร้อม validate config ก่อนรีสตาร์ต',
       whyItMatters: 'พารามิเตอร์ validate: "sshd -t -f %s" ช่วยป้องกันไม่ให้ config ที่พิมพ์ผิดทำให้คุณเข้าเครื่องไม่ได้',
       beginnerTip: 'ทดสอบล็อกอินด้วย user ปกติ + SSH Key ในหน้าต่าง terminal ใหม่ให้ผ่านก่อนปิดหน้าต่างเดิมเสมอ',
       collections: undefined,
@@ -366,7 +361,7 @@ export function parseCustomRequirement(rawSanitizedText: string, os: TargetOS): 
       ],
       safetyNotice: {
         id: 'notice-ssh-hardening',
-        title: 'ข้อควรระวังก่อนปิด SSH Password Login',
+        title: 'อันตราย: อาจเข้าเครื่องไม่ได้หลังปิด SSH Password Login',
         detail: 'ต้องแน่ใจว่าได้สร้าง user ที่มีสิทธิ์ sudo และวาง SSH Public Key ใช้งานได้จริงแล้ว เพื่อป้องกันการถูกล็อกออกจากเซิร์ฟเวอร์',
       },
     });
@@ -455,7 +450,7 @@ export function parseCustomRequirement(rawSanitizedText: string, os: TargetOS): 
       whyItMatters:
         'ใช้ debug module เพื่อให้ไฟล์ YAML รันตรวจสอบ syntax ผ่านทันที และไม่แอบใส่คำสั่งที่ไม่ปลอดภัยหรือรหัสผ่าน',
       beginnerTip:
-        'ลองพิมพ์คำสำคัญเช่น PostgreSQL, Redis, Node.js 20, PM2, Python, Certbot, Fail2ban, Timezone, SSH hardening หรือ "เปิด port 8080"',
+        'ลองพิมพ์คำสำคัญเช่น PostgreSQL, Redis, Node.js 24, PM2, Python, Certbot, Fail2ban, Timezone, SSH hardening หรือ "เปิด port 8080"',
     });
   }
 

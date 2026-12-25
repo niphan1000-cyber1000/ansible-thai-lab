@@ -49,7 +49,7 @@ const PRESET_TASKS: {
 const QUICK_CUSTOM_PROMPTS: {label: string; value: string}[] = [
   {label: 'PostgreSQL', value: 'ติดตั้ง postgresql'},
   {label: 'Redis', value: 'ติดตั้ง redis'},
-  {label: 'Node.js 20 + PM2', value: 'ติดตั้ง nodejs 20 และ pm2'},
+  {label: 'Node.js 24 + PM2', value: 'ติดตั้ง nodejs 24 และ pm2'},
   {label: 'Certbot HTTPS', value: 'ติดตั้ง certbot สำหรับ https'},
   {label: 'Timezone ไทย', value: 'ตั้ง timezone Asia/Bangkok'},
   {label: 'ปิด root SSH', value: 'ปิด root login และปิด login ด้วยรหัสผ่าน ssh'},

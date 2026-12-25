@@ -20,7 +20,8 @@ npm run dev
 ทดสอบ Logic สร้าง Playbook:
 
 ```bash
-npx --yes tsx --test src/lib/playbookGenerator.test.ts
+npm test
+npm run check:ansible   # ต้องติดตั้ง Ansible ก่อน
 ```
 
 Build เป็นเว็บ Static:
