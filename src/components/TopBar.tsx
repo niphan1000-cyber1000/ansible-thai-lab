@@ -1,3 +1,4 @@
+import { DayNightSwitch } from './DayNightSwitch';
 import {Download} from 'lucide-react';
 
 export type OutputTab = 'yaml' | 'explain' | 'run' | 'deploy';
@@ -61,7 +62,9 @@ export function TopBar({activeTab, onSelectTab, onDownload, filename}: TopBarPro
           })}
         </nav>
 
-        <button
+        <div className="flex items-center gap-2">
+          <DayNightSwitch />
+          <button
           type="button"
           onClick={onDownload}
           aria-label={`ดาวน์โหลดไฟล์ ${filename}`}
@@ -70,6 +73,7 @@ export function TopBar({activeTab, onSelectTab, onDownload, filename}: TopBarPro
           <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>ดาวน์โหลด .yml</span>
         </button>
+        </div>
       </div>
     </header>
   );
