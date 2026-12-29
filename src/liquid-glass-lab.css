@@ -1,155 +1,62 @@
-﻿:root[data-lab-theme="night"] {
-  --glass-bg: rgba(15, 23, 42, 0.58);
-  --glass-border: rgba(148, 163, 184, 0.28);
-  --sky-glow: radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.22), transparent 45%),
-              radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.18), transparent 40%);
-}
-:root[data-lab-theme="day"] {
-  --glass-bg: rgba(255, 255, 255, 0.66);
-  --glass-border: rgba(15, 23, 42, 0.14);
-  --sky-glow: radial-gradient(circle at 20% 10%, rgba(251, 191, 36, 0.32), transparent 45%),
-              radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 40%);
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: var(--sky-glow);
-  z-index: 0;
-}
-.glass-surface, header, main > div > section, [class*="card"] {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-@keyframes meltIn {
-  0% { opacity: 0.35; filter: blur(10px) contrast(1.35); transform: scale(0.985); }
-  100% { opacity: 1; filter: blur(0) contrast(1); transform: scale(1); }
-}
-.melt-transition {
-  animation: meltIn 420ms cubic-bezier(0.22, 1, 0.36, 1);
+﻿:root[data-lab-theme="day"] {
+  color-scheme: light;
 }
 
-:root[data-lab-theme="day"] body {
-  background-color: #eef4fb;
-  color: #0f172a;
-}
-:root[data-lab-theme="day"] header,
-:root[data-lab-theme="day"] main > div > section,
-:root[data-lab-theme="day"] [class*="card"] {
-  background-color: var(--glass-bg) !important;
-  border-color: var(--glass-border) !important;
-  color: #0f172a;
-}
-:root[data-lab-theme="night"] header,
-:root[data-lab-theme="night"] main > div > section {
-  background-color: var(--glass-bg);
-  border-color: var(--glass-border);
-}
-
-:root[data-lab-theme="day"],
-:root[data-lab-theme="day"] body {
-  background-color: #eef4fb !important;
-  color: #0f172a !important;
-}
-:root[data-lab-theme="day"] header,
-:root[data-lab-theme="day"] main > div > section,
-:root[data-lab-theme="day"] [class*="card"],
-:root[data-lab-theme="day"] pre,
-:root[data-lab-theme="day"] code {
-  background-color: rgba(255, 255, 255, 0.78) !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
-  color: #0f172a !important;
-}
-
-:root[data-lab-theme="day"],
 :root[data-lab-theme="day"] body,
 :root[data-lab-theme="day"] #root {
-  background-color: #eef4fb !important;
+  background: radial-gradient(circle at top left, #f8fbff 0%, #e7eef8 55%, #dce6f4 100%) !important;
   color: #0f172a !important;
 }
-:root[data-lab-theme="day"] header,
-:root[data-lab-theme="day"] main > div > section,
-:root[data-lab-theme="day"] [class*="card"],
-:root[data-lab-theme="day"] section,
-:root[data-lab-theme="day"] aside,
-:root[data-lab-theme="day"] pre,
-:root[data-lab-theme="day"] code {
-  background-color: rgba(255, 255, 255, 0.82) !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
+
+:root[data-lab-theme="day"] header {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
   color: #0f172a !important;
 }
-:root[data-lab-theme="day"] input,
-:root[data-lab-theme="day"] textarea,
-:root[data-lab-theme="day"] select {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(15, 23, 42, 0.22) !important;
-  color: #0f172a !important;
-}
+
 :root[data-lab-theme="day"] header a,
 :root[data-lab-theme="day"] header button {
   color: #0f172a !important;
 }
 
-:root[data-lab-theme="day"] section,
-:root[data-lab-theme="day"] aside,
-:root[data-lab-theme="day"] article,
-:root[data-lab-theme="day"] [class*="panel"],
-:root[data-lab-theme="day"] [class*="box"] {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  border-color: rgba(15, 23, 42, 0.18) !important;
+:root[data-lab-theme="day"] main section,
+:root[data-lab-theme="day"] main aside,
+:root[data-lab-theme="day"] main article {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
   color: #0f172a !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
 }
-:root[data-lab-theme="day"] p,
-:root[data-lab-theme="day"] span,
-:root[data-lab-theme="day"] label,
-:root[data-lab-theme="day"] li,
-:root[data-lab-theme="day"] h1,
-:root[data-lab-theme="day"] h2,
-:root[data-lab-theme="day"] h3 {
-  color: #0f172a !important;
-}
-:root[data-lab-theme="day"] pre,
-:root[data-lab-theme="day"] code {
-  background-color: #f8fafc !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
+
+:root[data-lab-theme="day"] main p,
+:root[data-lab-theme="day"] main span,
+:root[data-lab-theme="day"] main label,
+:root[data-lab-theme="day"] main h1,
+:root[data-lab-theme="day"] main h2,
+:root[data-lab-theme="day"] main h3 {
   color: #0f172a !important;
 }
 
-/* Day Sky override: clean light panels + dark-safe code area */
-:root[data-lab-theme="day"],
-:root[data-lab-theme="day"] body,
-:root[data-lab-theme="day"] #root {
-  background: #eef4fb !important;
-  color: #0f172a !important;
-}
-
-:root[data-lab-theme="day"] header,
-:root[data-lab-theme="day"] section,
-:root[data-lab-theme="day"] aside,
-:root[data-lab-theme="day"] article {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
-  color: #0f172a !important;
-}
-
-/* Keep YAML/code viewer dark with high-contrast text in Day mode */
-:root[data-lab-theme="day"] pre,
-:root[data-lab-theme="day"] pre *,
-:root[data-lab-theme="day"] [class*="code"],
-:root[data-lab-theme="day"] [class*="yaml"] {
-  background-color: #0f172a !important;
-  color: #e2e8f0 !important;
-}
-
-/* Fix OS selector buttons and labels */
-:root[data-lab-theme="day"] button {
-  color: #0f172a !important;
-}
-:root[data-lab-theme="day"] input,
-:root[data-lab-theme="day"] textarea,
-:root[data-lab-theme="day"] select {
-  background-color: #ffffff !important;
+:root[data-lab-theme="day"] main input,
+:root[data-lab-theme="day"] main textarea,
+:root[data-lab-theme="day"] main select {
+  background: #ffffff !important;
   color: #0f172a !important;
   border-color: rgba(15, 23, 42, 0.25) !important;
+}
+
+/* Keep YAML / code viewer as a crisp dark card in Day Sky */
+:root[data-lab-theme="day"] pre,
+:root[data-lab-theme="day"] code,
+:root[data-lab-theme="day"] [class*="code"],
+:root[data-lab-theme="day"] [class*="yaml"] {
+  background: #0b1220 !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+:root[data-lab-theme="day"] pre *,
+:root[data-lab-theme="day"] code * {
+  color: inherit !important;
 }
