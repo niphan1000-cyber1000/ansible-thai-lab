@@ -90,3 +90,28 @@ body::before {
 :root[data-lab-theme="day"] header button {
   color: #0f172a !important;
 }
+
+:root[data-lab-theme="day"] section,
+:root[data-lab-theme="day"] aside,
+:root[data-lab-theme="day"] article,
+:root[data-lab-theme="day"] [class*="panel"],
+:root[data-lab-theme="day"] [class*="box"] {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  color: #0f172a !important;
+}
+:root[data-lab-theme="day"] p,
+:root[data-lab-theme="day"] span,
+:root[data-lab-theme="day"] label,
+:root[data-lab-theme="day"] li,
+:root[data-lab-theme="day"] h1,
+:root[data-lab-theme="day"] h2,
+:root[data-lab-theme="day"] h3 {
+  color: #0f172a !important;
+}
+:root[data-lab-theme="day"] pre,
+:root[data-lab-theme="day"] code {
+  background-color: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
