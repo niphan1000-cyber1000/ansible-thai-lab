@@ -115,3 +115,41 @@ body::before {
   border-color: rgba(15, 23, 42, 0.16) !important;
   color: #0f172a !important;
 }
+
+/* Day Sky override: clean light panels + dark-safe code area */
+:root[data-lab-theme="day"],
+:root[data-lab-theme="day"] body,
+:root[data-lab-theme="day"] #root {
+  background: #eef4fb !important;
+  color: #0f172a !important;
+}
+
+:root[data-lab-theme="day"] header,
+:root[data-lab-theme="day"] section,
+:root[data-lab-theme="day"] aside,
+:root[data-lab-theme="day"] article {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+/* Keep YAML/code viewer dark with high-contrast text in Day mode */
+:root[data-lab-theme="day"] pre,
+:root[data-lab-theme="day"] pre *,
+:root[data-lab-theme="day"] [class*="code"],
+:root[data-lab-theme="day"] [class*="yaml"] {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+/* Fix OS selector buttons and labels */
+:root[data-lab-theme="day"] button {
+  color: #0f172a !important;
+}
+:root[data-lab-theme="day"] input,
+:root[data-lab-theme="day"] textarea,
+:root[data-lab-theme="day"] select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.25) !important;
+}
