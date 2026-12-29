@@ -46,3 +46,18 @@ body::before {
   background-color: var(--glass-bg);
   border-color: var(--glass-border);
 }
+
+:root[data-lab-theme="day"],
+:root[data-lab-theme="day"] body {
+  background-color: #eef4fb !important;
+  color: #0f172a !important;
+}
+:root[data-lab-theme="day"] header,
+:root[data-lab-theme="day"] main > div > section,
+:root[data-lab-theme="day"] [class*="card"],
+:root[data-lab-theme="day"] pre,
+:root[data-lab-theme="day"] code {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
